@@ -1,7 +1,9 @@
 import pytest
-from src.solutions.year_2025.day1 import solve_1
+from src.solutions.year_2025.day1 import solve_part_1
 
-EXAMPLE_INPUT = """
+
+testdata = [
+    ("""
 L68
 L30
 R48
@@ -12,20 +14,31 @@ L1
 L99
 R14
 L82
-"""
-
-@pytest.fixture(scope="module")
-def parsed_example_data():
-    """
-    Provides the parsed list of instructions for all tests in this module.
-    """
-
-    return EXAMPLE_INPUT.strip().splitlines()
-
-def test_day1_part1_example(parsed_example_data):
+""", 3),
+    ("""
+R450
+    """, 1),
+]
+@pytest.mark.parametrize("input_data, expected", testdata)
+def test_day1_part1_example(input_data, expected):
     """
     Tests the Part 1 solution against the known example output.
     """
-    result = solve_1(parsed_example_data)
-    assert result == 3
+    result = solve_part_1(input_data.strip().splitlines())
+    assert result == expected
+
+
+
+testdata = [
+    ("""
+L250
+    """, 1),
+]
+@pytest.mark.parametrize("input_data, expected", testdata)
+def test_day1_part1_example_big_number(input_data, expected):
+    """
+    Tests the Part 1 solution against the known example output.
+    """
+    result = solve_part_1(input_data.strip().splitlines())
+    assert result == expected
 

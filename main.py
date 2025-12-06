@@ -1,5 +1,7 @@
 import argparse
 import importlib
+from src.utils.parse import FileParser
+
 
 def main():
     parser = argparse.ArgumentParser(
@@ -17,14 +19,19 @@ def main():
 
     if args.day > 31:
         raise Exception('advents of code have never more than 31 days, {} specified'.format(args.day))
-    print(args.year, args.day)
+    # print(args.year, args.day)
 
-    module_path = 'solutions.{}.day{}'.format(args.year, args.day)
+    module_path = 'src.solutions.year_{}.day{}'.format(args.year, args.day)
     solution_module = importlib.import_module(module_path)
-    
-    solution_func_name = 'solve'
-    solution = getattr(solution_module, solution_func_name)
-    solution()
+
+    input_file = 'src/input/year_{}/day{}.txt'.format(args.year, args.day)
+    aoc_input = FileParser.read(input_file)
+    solution_part_1 = 'solve_part_1'
+
+    func_p1 = getattr(solution_module, solution_part_1)
+    result = func_p1(aoc_input)
+
+    print("Result of AOC Year{}, Day{}: {}".format(args.year, args.day, result))
 
 if __name__ == "__main__":
     main()
