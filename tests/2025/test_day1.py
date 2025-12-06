@@ -1,6 +1,19 @@
 import pytest
-from src.solutions.year_2025.day1 import solve_part_1
+from src.solutions.year_2025.day1 import solve_part_1, solve_part_2
 
+
+testdata = [
+    ("""
+L250
+    """, 1),
+]
+@pytest.mark.parametrize("input_data, expected", testdata)
+def test_day1_part1_example(input_data, expected):
+    """
+    Tests the Part 1 solution against the known example output.
+    """
+    result = solve_part_1(input_data.strip().splitlines())
+    assert result == expected
 
 testdata = [
     ("""
@@ -14,31 +27,15 @@ L1
 L99
 R14
 L82
-""", 3),
+""", 6),
     ("""
-R450
-    """, 1),
+R1000
+""", 10)
 ]
 @pytest.mark.parametrize("input_data, expected", testdata)
-def test_day1_part1_example(input_data, expected):
+def test_day1_part2_example(input_data, expected):
     """
-    Tests the Part 1 solution against the known example output.
+    Tests the Part 2 solution against the known example output.
     """
-    result = solve_part_1(input_data.strip().splitlines())
+    result = solve_part_2(input_data.strip().splitlines())
     assert result == expected
-
-
-
-testdata = [
-    ("""
-L250
-    """, 1),
-]
-@pytest.mark.parametrize("input_data, expected", testdata)
-def test_day1_part1_example_big_number(input_data, expected):
-    """
-    Tests the Part 1 solution against the known example output.
-    """
-    result = solve_part_1(input_data.strip().splitlines())
-    assert result == expected
-
