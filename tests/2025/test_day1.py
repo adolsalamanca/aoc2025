@@ -10,7 +10,7 @@ L250
 @pytest.mark.parametrize("input_data, expected", testdata)
 def test_day1_part1_example(input_data, expected):
     """
-    Tests the Part 1 solution against the known example output.
+    Tests the Day 1 Part 1 solution against the known example output.
     """
     result = solve_part_1(input_data.strip().splitlines())
     assert result == expected
@@ -35,7 +35,7 @@ R1000
 @pytest.mark.parametrize("input_data, expected", testdata)
 def test_day1_part2_example(input_data, expected):
     """
-    Tests the Part 2 solution against the known example output.
+    Tests the Day 1 Part 2 solution against the known example output.
     """
     result = solve_part_2(input_data.strip().splitlines())
     assert result == expected

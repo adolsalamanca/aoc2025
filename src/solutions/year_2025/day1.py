@@ -1,6 +1,5 @@
 START_POSITION = 50
 
-
 def solve_part_1(data):
     current = START_POSITION
     value, dial_zero_times = 0, 0
@@ -51,7 +50,6 @@ def subtract_until_zero_then_add(current, value, count_runs):
     if not count_runs:
         return (100 - abs(res))%100, 0
     else:
-        # We're counting as a zero_run a movement from zero to the left, and shouldn't be the case.
         first_round = True
         while res < 0:
             if current == 0 and first_round:
